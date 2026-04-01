@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0a0a0f;
+  --card: #1a1a2e;
+  --border: #2a2a4a;
+  --accent: #f59e0b;
+  --text: #f9fafb;
+  --text-secondary: #9ca3af;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--card); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+/* OTP input */
+.otp-input {
+  @apply w-12 h-14 text-center text-xl font-bold bg-cinematic-card border-2 border-cinematic-border rounded-xl text-cinematic-text focus:border-cinematic-accent focus:outline-none transition-colors;
+}
+
+/* Movie card */
+.movie-card-selected {
+  @apply ring-2 ring-cinematic-accent ring-offset-2 ring-offset-cinematic-bg;
+}
+
+/* Feed card */
+.feed-card {
+  @apply relative bg-cinematic-card rounded-3xl overflow-hidden shadow-2xl;
+}
+
+/* Chat bubble */
+.bubble-sent {
+  @apply bg-cinematic-accent text-black rounded-2xl rounded-br-sm px-4 py-2 max-w-xs ml-auto;
+}
+.bubble-received {
+  @apply bg-cinematic-card border border-cinematic-border text-cinematic-text rounded-2xl rounded-bl-sm px-4 py-2 max-w-xs;
+}
+
+/* Safe area padding for notched phones */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 16px);
+}
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Bottom nav */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 28rem;
+  background: rgba(26, 26, 46, 0.95);
+  backdrop-filter: blur(16px);
+  border-top: 1px solid var(--border);
+  z-index: 50;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Gradient overlay on cards */
+.gradient-bottom {
+  background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.5) 50%, transparent 100%);
+}
+
+/* Shimmer loader */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, #1a1a2e 25%, #2a2a4a 50%, #1a1a2e 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Star rating */
+.star-filled { color: #f59e0b; }
+.star-empty { color: #374151; }
+
+/* Match badge */
+.match-badge {
+  @apply inline-flex items-center gap-1 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded-full px-3 py-1 text-xs font-medium;
+}
+
+/* Action buttons */
+.btn-like {
+  @apply flex items-center justify-center w-16 h-16 rounded-full bg-cinematic-accent text-black font-bold text-2xl shadow-lg shadow-amber-500/25 active:scale-95 transition-transform;
+}
+.btn-ignore {
+  @apply flex items-center justify-center w-16 h-16 rounded-full bg-cinematic-ignore text-gray-300 font-bold text-2xl shadow-lg active:scale-95 transition-transform;
+}
+
+/* Input styles */
+.input-field {
+  @apply w-full bg-cinematic-card border border-cinematic-border rounded-xl px-4 py-3 text-cinematic-text placeholder-cinematic-muted focus:border-cinematic-accent focus:outline-none focus:ring-1 focus:ring-cinematic-accent transition-colors;
+}
+
+/* Select styles */
+.select-field {
+  @apply w-full bg-cinematic-card border border-cinematic-border rounded-xl px-4 py-3 text-cinematic-text focus:border-cinematic-accent focus:outline-none transition-colors;
+}
+
+/* Primary button */
+.btn-primary {
+  @apply w-full bg-cinematic-accent text-black font-semibold py-3.5 rounded-xl active:scale-98 hover:bg-cinematic-accentHover transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+/* Secondary button */
+.btn-secondary {
+  @apply w-full bg-cinematic-card border border-cinematic-border text-cinematic-text font-semibold py-3.5 rounded-xl active:scale-98 transition-all duration-150;
+}
+
+/* Page container */
+.page-container {
+  @apply min-h-screen bg-cinematic-bg px-4 py-6;
+}
+
+/* Section header */
+.section-header {
+  @apply text-lg font-bold text-cinematic-text mb-4;
+}
